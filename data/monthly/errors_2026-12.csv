@@ -1,0 +1,2 @@
+﻿snapshot_month,snapshot_utc,channel_id,error_type,message
+2026-12,2026-12-01T21:40:40.866034+00:00,UCqiGrF_OdWHHOs-eFe8O-ZA,PLAYLIST_ERROR,playlistItems failed: Erreur API sur playlistItems: HTTP 404
