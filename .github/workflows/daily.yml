@@ -2,7 +2,14 @@ name: Daily YouTube Snapshot
 
 on:
   schedule:
-    - cron: "5 7 * * *"   # Tous les jours à 07:05 UTC (~08:05 Paris hiver)
+    # GitHub Actions peut retarder les runs planifiés de plusieurs heures.
+    # Si un run glisse après minuit UTC, la journée est perdue (date_utc = date d'exécution).
+    # => 3 tentatives par jour, hors début d'heure (créneau le plus chargé).
+    # L'anti-doublon (date_utc, channel_id) garantit 1 seul relevé par chaîne et par jour :
+    # le premier run réussi enregistre la journée, les suivants ne commitent rien.
+    - cron: "17 2 * * *"    # 02:17 UTC
+    - cron: "17 8 * * *"    # 08:17 UTC
+    - cron: "17 14 * * *"   # 14:17 UTC (filet de sécurité)
   workflow_dispatch:
 
 permissions:
@@ -10,7 +17,8 @@ permissions:
 
 concurrency:
   group: youtube-daily-tracker-daily
-  cancel-in-progress: true
+  # false : un run en attente patiente au lieu d'annuler celui en cours (évite un push interrompu)
+  cancel-in-progress: false
 
 jobs:
   run:
